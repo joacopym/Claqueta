@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Motor 3D de Claqueta</title>
+<script type="importmap">{"imports":{"three":"./three/three.module.min.js","three/addons/":"./three/jsm/"}}</script>
+<body style="margin:0;background:#14161a;color:#f2efe9;font:16px 'Segoe UI',sans-serif;display:grid;place-items:center;height:100vh;text-align:center">
+<div><p id="que">Preparando las escenas…</p><progress id="barra" max="1" value="0" style="width:380px"></progress><p style="opacity:.7">No cierres ni minimices esta ventana. Se cierra sola al terminar.</p></div>
+<script>
+const avisar = (m) => fetch('../api/fin', { method: 'POST', body: m });
+addEventListener('error', (e) => avisar((e.message || 'No cargó un archivo').replace('Uncaught Error: ', '') + ' ' + (e.filename || '').split('/').pop() + ':' + (e.lineno || '')));
+addEventListener('unhandledrejection', (e) => avisar(String((e.reason && e.reason.message) || e.reason)));
+</script>
+<script type="module" src="./motor.js"></script>
+</body>
+</html>

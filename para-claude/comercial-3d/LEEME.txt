@@ -1,0 +1,25 @@
+﻿COMERCIAL 3D - videos de marketing en 3D, hechos en tu PC
+
+Necesita: Claqueta instalada, Edge (ya viene con Windows) y Windows de 64 bits.
+
+PROBARLO AHORA
+  Arrastra ejemplo\comercial.json encima de "Hacer comercial.bat" y aprieta 2.
+  El video queda en ejemplo\salida\borrador.mp4
+
+HACER EL TUYO CON CLAUDE
+  1. Sube "comercial-3d-skill.zip" como skill en claude.ai (igual que claqueta-skill.zip).
+  2. Pídele: "Hazme un comercial 3D para mi negocio".
+  3. Guarda el comercial.json que te entregue en una carpeta, junto a tus imágenes.
+  4. Arrástralo encima de "Hacer comercial.bat":
+       1 = fotos para mostrarle a Claude    2 = borrador con sonido    3 = video final
+  5. Sube al chat salida\fotos.jpg y salida\resultado.txt para que Claude corrija.
+
+TU VOZ
+  Graba cada frase con el celular y guárdalas en la carpeta "voz" como 01.mp3, 02.mp3...
+  (el número es el de la escena; también sirven .wav y .m4a). Sin grabaciones, habla la voz de Windows.
+
+No separes "Hacer comercial.bat" de la carpeta "motor".
+No cierres ni minimices la ventana del motor mientras trabaja.
+Tus imágenes, tu voz y el video no salen de tu PC.
+
+Usa three.js (MIT), la letra Sora (SIL OFL 1.1) y el FFmpeg que trae Claqueta.

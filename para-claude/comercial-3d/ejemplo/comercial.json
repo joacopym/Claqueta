@@ -1,0 +1,12 @@
+{
+  "nombre": "Ejemplo: Café Nube",
+  "colores": { "naranja": "#ff7a45", "amarillo": "#ffd166" },
+  "escenas": [
+    { "tipo": "pelicula", "texto": "CAFÉ NUBE", "voz": "Hay mañanas que piden otra cosa." },
+    { "tipo": "frase", "texto": "Café de verdad", "voz": "Café de verdad, recién tostado." },
+    { "tipo": "cursores", "texto": "PÍDELO", "nombres": ["Tú", "Latte", "Moka", "Frío", "Doble"], "voz": "Lo pides en un clic." },
+    { "tipo": "producto", "texto": "Tu pedido", "clics": [[0.3, 0.35], [0.7, 0.6]], "nombre": "Tú", "voz": "Eliges, pagas, y listo." },
+    { "tipo": "tunel", "palabras": ["LATTE", "MOKA", "FLAT", "DOBLE"], "numeros": ["30", "20", "15", "10"], "texto": "MINUTOS EN TU PUERTA", "voz": "Y llega en diez minutos." },
+    { "tipo": "cierre", "texto": "Café Nube", "lema": "Despierta distinto", "voz": "Café Nube. Despierta distinto.", "vozEn": 2.2 }
+  ]
+}

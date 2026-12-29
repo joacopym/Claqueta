@@ -19,6 +19,10 @@ Editor de video para Windows, hecho con Electron y FFmpeg. Todo se procesa en el
 
 Claude escribe un guion y tú lo ejecutas en tu PC. La skill, el lanzador y las instrucciones están en [para-claude](para-claude) y también vienen en el ZIP.
 
+### Comerciales en 3D
+
+[para-claude/comercial-3d](para-claude/comercial-3d) convierte un `comercial.json` en un video 3D con voz, música y efectos. Corre en Edge con el FFmpeg de Claqueta. Usa three.js (MIT) y la letra Sora (OFL 1.1).
+
 ## Preparar para programar
 
 1. Node.js 20 o superior.

@@ -8,3 +8,5 @@ bin/whisper/*
 *.log
 .env*
 control.json
+para-claude/comercial-3d/ejemplo/salida/
+para-claude/comercial-3d/ejemplo/voz/
