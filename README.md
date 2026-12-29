@@ -10,7 +10,16 @@ Editor de video para Windows, hecho con Electron y FFmpeg. Todo se procesa en el
 - **Temas** de color y tamaño de la interfaz.
 - **Control por consola:** otro programa puede armar un video completo. Ver [CONTROL.md](CONTROL.md).
 
-## Preparar
+## Descargar
+
+1. Baja `Claqueta-0.3.0-Windows.zip` desde [Releases](https://github.com/joacopym/claqueta/releases/latest) y descomprímelo.
+2. Abre `Claqueta Setup 0.3.0.exe`. Windows puede avisar que no conoce el programa, porque el instalador no tiene firma digital.
+
+## Usar con Claude (chat)
+
+Claude escribe un guion y tú lo ejecutas en tu PC. La skill, el lanzador y las instrucciones están en [para-claude](para-claude) y también vienen en el ZIP.
+
+## Preparar para programar
 
 1. Node.js 20 o superior.
 2. `npm install`

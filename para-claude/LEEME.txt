@@ -1,0 +1,28 @@
+﻿CLAQUETA 0.3.0 - editor de video gratuito para Windows de 64 bits
+
+1. INSTALAR LA APP
+   Abre "Claqueta Setup 0.3.0.exe" y deja la carpeta que propone.
+   Windows puede mostrar "Windows protegió su PC", porque el instalador no tiene
+   firma digital pagada. Si te lo pasó alguien de confianza: "Más información" y
+   luego "Ejecutar de todas formas".
+   Con esto ya puedes editar a mano, sin Claude.
+
+2. USARLA CON CLAUDE (opcional)
+   En claude.ai abre Settings > Capabilities y activa "Code execution and file creation"
+   (tambien puede llamarse "Create and edit files"). Luego entra a Customize > Skills,
+   aprieta +, despues "Create skill" y "Upload a skill", y elige "claqueta-skill.zip".
+   Si no ves Customize: Plugins > Add > Upload plugin.
+   Después pídele, por ejemplo:
+   "Con Claqueta, une toma1.mp4 y toma2.mp4, ponles un título y música.mp3 de fondo, para TikTok".
+
+3. EJECUTAR LO QUE TE ENTREGA CLAUDE
+   - Guarda el guion.json en la misma carpeta que tus videos.
+   - Arrastra guion.json encima de "Ejecutar guion.bat".
+   - Sube al chat captura.png y guion-resultado.txt para que Claude revise y corrija.
+   Deja "Ejecutar guion.bat" y la carpeta "control" siempre juntos.
+
+Claude no entra a tu PC: solo escribe el guion, y tú decides si lo ejecutas.
+Tus videos no se suben a ninguna parte. Los subtítulos automáticos también se hacen
+en tu PC; la primera vez se descarga el modelo de voz desde la pestaña Subtítulos.
+
+Incluye FFmpeg (GPL 3, https://ffmpeg.org) y whisper.cpp (MIT).
