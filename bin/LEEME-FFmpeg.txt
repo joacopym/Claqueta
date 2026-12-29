@@ -1,0 +1,9 @@
+Claqueta usa FFmpeg para leer, convertir y exportar video y audio.
+
+FFmpeg es software libre del proyecto FFmpeg (https://ffmpeg.org) y se distribuye
+bajo la licencia GNU GPL versión 3. Los ejecutables incluidos (ffmpeg.exe y
+ffprobe.exe) son la compilación "essentials" publicada por Gyan Doshi en
+https://www.gyan.dev/ffmpeg/builds/ y no han sido modificados.
+
+El código fuente de FFmpeg está disponible en https://ffmpeg.org/download.html
+El texto de la licencia está en https://www.gnu.org/licenses/gpl-3.0.html

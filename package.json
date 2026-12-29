@@ -1,0 +1,32 @@
+{
+  "name": "claqueta",
+  "productName": "Claqueta",
+  "version": "0.3.0",
+  "description": "Editor de video gratuito con línea de tiempo multipista",
+  "main": "src/main.js",
+  "author": "Claqueta",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "app.claqueta.editor",
+    "productName": "Claqueta",
+    "files": ["src/**/*", "package.json"],
+    "extraResources": [{ "from": "bin", "to": "bin" }],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": { "target": "nsis", "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Claqueta"
+    },
+    "fileAssociations": [{ "ext": "claqueta", "name": "Proyecto Claqueta" }]
+  }
+}

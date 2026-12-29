@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data: blob:; media-src 'self' file: blob:; style-src 'self' 'unsafe-inline'">
+<title>Claqueta</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+      <rect x="3" y="12" width="26" height="16" rx="3" fill="#ff7a45"/>
+      <path d="M3 9.5 27.5 4l1.2 4.6L4.2 14z" fill="#ffd166"/>
+      <path d="M13 17.5v6l5.5-3z" fill="#14161a"/>
+    </svg>
+    <span>Claqueta</span>
+  </div>
+  <input id="projName" spellcheck="false" aria-label="Nombre del proyecto">
+  <nav class="menu">
+    <button id="btnNew" title="Proyecto nuevo">Nuevo</button>
+    <button id="btnOpen" title="Abrir proyecto (Ctrl+O)">Abrir</button>
+    <button id="btnSave" title="Guardar (Ctrl+S)">Guardar</button>
+    <span class="sep"></span>
+    <button id="btnUndo" title="Deshacer (Ctrl+Z)">Deshacer</button>
+    <button id="btnRedo" title="Rehacer (Ctrl+Y)">Rehacer</button>
+    <button id="btnKeys" title="Atajos de teclado">Atajos</button>
+    <button id="btnSettings" title="Tema, colores y control">Ajustes</button>
+  </nav>
+  <span id="ctlOn" class="hidden" title="Otro programa de este PC puede manejar Claqueta. Se apaga en Ajustes.">Control activo</span>
+  <button id="btnExport" class="primary">Exportar</button>
+</header>
+
+<main id="work">
+  <aside id="left">
+    <div class="tabs" id="tabs">
+      <button data-tab="media" class="on">Medios</button>
+      <button data-tab="text">Texto</button>
+      <button data-tab="looks">Estilos</button>
+      <button data-tab="subs">Subtítulos</button>
+    </div>
+    <div class="panel" id="tab-media">
+      <button id="btnImport" class="wide">Importar archivos</button>
+      <p class="hint" id="mediaHint">Arrastra aquí videos, audios o imágenes, o usa el botón. Luego arrástralos a la línea de tiempo.</p>
+      <div id="bin"></div>
+    </div>
+    <div class="panel hidden" id="tab-text"><div id="textPresets"></div></div>
+    <div class="panel hidden" id="tab-looks">
+      <p class="hint">Selecciona un clip y elige un estilo de color. Puedes afinarlo en el inspector.</p>
+      <div id="lookPresets"></div>
+    </div>
+    <div class="panel hidden" id="tab-subs">
+      <p class="hint">Convierte la voz de tu video en subtítulos, sin subir nada a internet.</p>
+      <div class="form">
+        <label>Idioma
+          <select id="subLang"><option value="es">Español</option><option value="en">Inglés</option><option value="pt">Portugués</option><option value="auto">Detectar</option></select>
+        </label>
+        <label>Precisión
+          <select id="subModel"><option value="base">Rápida</option><option value="small">Alta (tarda unas 3 veces más)</option></select>
+        </label>
+        <label>Estilo <select id="subStyle"></select></label>
+      </div>
+      <button id="subGo" class="wide primary">Generar subtítulos</button>
+      <p id="subMsg" class="hint" role="status"></p>
+      <div class="checks"><button id="srtIn">Importar .srt</button><button id="srtOut">Exportar .srt</button></div>
+    </div>
+  </aside>
+
+  <section id="stage">
+    <div id="canvasWrap"><canvas id="view"></canvas><canvas id="scopes" class="hidden" width="480" height="130"></canvas><canvas id="vu" width="14" height="200" title="Nivel de sonido"></canvas></div>
+    <div id="transport">
+      <div class="tside"><span id="tc">00:00:00</span>
+        <select id="pq" title="Calidad de la vista previa" aria-label="Calidad de la vista previa"><option value="1920">Vista completa</option><option value="1280" selected>Vista normal</option><option value="640">Vista rápida</option></select></div>
+      <div class="tbtns">
+        <button id="btnStart" title="Ir al inicio (Inicio)">⏮</button>
+        <button id="btnBack" title="Cuadro anterior (←)">◀</button>
+        <button id="btnPlay" class="play" title="Reproducir / pausar (Espacio)">▶</button>
+        <button id="btnFwd" title="Cuadro siguiente (→)">▶</button>
+        <button id="btnEnd" title="Ir al final (Fin)">⏭</button>
+      </div>
+      <div class="tside r"><button id="btnShot" title="Guardar este cuadro como imagen">Foto</button><button id="btnScopes" title="Forma de onda, vectorscopio e histograma">Medidores</button><span id="tcTotal">00:00:00</span></div>
+    </div>
+  </section>
+
+  <aside id="inspector"></aside>
+</main>
+
+<section id="timeline">
+  <div id="tlTools">
+    <button id="btnSplit" title="Dividir en el cursor (S)">Dividir</button>
+    <button id="btnDup" title="Duplicar (Ctrl+D)">Duplicar</button>
+    <button id="btnDel" title="Eliminar (Supr)">Eliminar</button>
+    <button id="btnRipple" title="Eliminar y cerrar el hueco (Mayús+Supr)">Eliminar y juntar</button>
+    <span class="sep"></span>
+    <label class="check"><input type="checkbox" id="snap" checked> Imán</label>
+    <label class="check" title="Al montar un clip sobre otro se crea un fundido cruzado"><input type="checkbox" id="cross" checked> Cruce</label>
+    <span class="sep"></span>
+    <button id="btnMark" title="Poner o quitar un marcador (M)">Marcador</button>
+    <button id="btnIn" title="Inicio de la región (I)">Desde</button>
+    <button id="btnOut" title="Fin de la región (O)">Hasta</button>
+    <button id="btnNoRange" title="Quitar la región">×</button>
+    <button id="btnLoop" title="Repetir la región o todo">Repetir</button>
+    <span class="grow"></span>
+    <button id="btnAddV">+ Video</button>
+    <button id="btnAddA">+ Audio</button>
+    <span class="sep"></span>
+    <span class="zoomlbl">Zoom</span>
+    <input type="range" id="zoom" min="4" max="400" value="60" aria-label="Zoom de la línea de tiempo">
+  </div>
+  <div id="tlBody">
+    <div id="tlHeads"></div>
+    <div id="tlScroll">
+      <div id="tlInner">
+        <canvas id="ruler" height="26"></canvas>
+        <div id="lanes"></div>
+        <div id="playhead"><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog id="exportDlg">
+  <h2>Exportar video</h2>
+  <div class="form two" id="exForm">
+    <label class="all">Preajuste <select id="exPreset"></select></label>
+    <label>Formato <select id="exCont"></select></label>
+    <label>Códec de video <select id="exCodec"></select></label>
+    <label>Resolución
+      <select id="exRes"><option value="0">Igual al proyecto</option><option value="4320">8K (4320p)</option><option value="2160">4K (2160p)</option><option value="1440">1440p</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option><option value="x">Otra…</option></select>
+      <input id="exResN" type="number" min="64" max="4320" value="900" aria-label="Lado corto en píxeles" title="Lado corto en píxeles">
+    </label>
+    <label>Cuadros por segundo <select id="exFps"></select><input id="exFpsN" type="number" min="1" max="240" step="any" value="75" aria-label="Cuadros por segundo"></label>
+    <label>Fluidez al subir fps
+      <select id="exInterp"><option value="none">Repetir cuadros</option><option value="blend">Mezclar cuadros (rápido)</option><option value="mci">Movimiento calculado (muy lento)</option></select>
+    </label>
+    <label>Procesar con <select id="exEnc"></select></label>
+    <label>Control de tamaño <select id="exMode"><option value="q">Por calidad</option><option value="mbps">Por bitrate</option></select></label>
+    <label>Calidad <select id="exQ"><option value="16">Máxima</option><option value="18">Muy alta</option><option value="21" selected>Alta</option><option value="24">Media</option><option value="28">Liviana</option></select></label>
+    <label>Bitrate (Mbps) <input id="exMbps" type="number" min="0.2" max="400" step="any" value="12"></label>
+    <label>Audio <select id="exAc"></select></label>
+    <label>Calidad de audio <select id="exAbr"><option value="96">96 kbps</option><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select></label>
+    <label class="all inl"><input type="checkbox" id="exNorm"> Nivelar el volumen para redes (−14 LUFS)</label>
+    <label class="all inl"><input type="checkbox" id="exRange"> Solo la región marcada</label>
+  </div>
+  <p id="exInfo"></p>
+  <p id="exTip" class="hint"></p>
+  <div id="exProg" class="hidden"><div class="bar"><i id="exBar"></i></div><span id="exPct">0 %</span></div>
+  <p id="exMsg" class="hint"></p>
+  <div class="dlgBtns">
+    <button id="exClose">Cerrar</button>
+    <button id="exReveal" class="hidden">Mostrar en carpeta</button>
+    <button id="exGo" class="primary">Exportar</button>
+  </div>
+</dialog>
+
+<dialog id="keysDlg">
+  <h2>Atajos de teclado</h2>
+  <table class="keys">
+    <tr><td>Espacio</td><td>Reproducir / pausar</td></tr>
+    <tr><td>S</td><td>Dividir en el cursor</td></tr>
+    <tr><td>J / K / L</td><td>Atrás / pausa / adelante (repetir para ir más rápido)</td></tr>
+    <tr><td>M</td><td>Marcador</td></tr>
+    <tr><td>I / O</td><td>Inicio / fin de la región</td></tr>
+    <tr><td>Ctrl + clic</td><td>Sumar clips a la selección</td></tr>
+    <tr><td>Ctrl + A</td><td>Seleccionar todo</td></tr>
+    <tr><td>Ctrl + ← / →</td><td>Corte o marcador anterior / siguiente</td></tr>
+    <tr><td>Supr</td><td>Eliminar clip</td></tr>
+    <tr><td>Mayús + Supr</td><td>Eliminar y juntar</td></tr>
+    <tr><td>Ctrl + D</td><td>Duplicar</td></tr>
+    <tr><td>Ctrl + C / V</td><td>Copiar / pegar en el cursor</td></tr>
+    <tr><td>Ctrl + Z / Y</td><td>Deshacer / rehacer</td></tr>
+    <tr><td>← / →</td><td>Un cuadro (con Mayús, un segundo)</td></tr>
+    <tr><td>Inicio / Fin</td><td>Ir al inicio / final</td></tr>
+    <tr><td>Ctrl + rueda</td><td>Zoom de la línea de tiempo</td></tr>
+    <tr><td>Rueda sobre la vista previa</td><td>Escalar el clip seleccionado</td></tr>
+  </table>
+  <div class="dlgBtns"><button id="keysClose" class="primary">Listo</button></div>
+</dialog>
+
+<dialog id="settingsDlg">
+  <h2>Ajustes</h2>
+  <h3>Tema</h3>
+  <div id="themes"></div>
+  <h3>Tus colores</h3>
+  <div id="themeColors"></div>
+  <div class="form">
+    <label>Tamaño de la interfaz <select id="uiZoom"><option value="80">80 %</option><option value="90">90 %</option><option value="100">100 %</option><option value="110">110 %</option><option value="125">125 %</option><option value="150">150 %</option></select></label>
+    <label class="inl"><input type="checkbox" id="setCtl"> Permitir siempre que Claude maneje Claqueta en este PC</label>
+  </div>
+  <p class="hint">El control funciona solo dentro de este PC, sin internet. Si está apagado, Claude puede abrir Claqueta en modo control solo por esa vez.</p>
+  <div class="dlgBtns"><button id="themeReset">Quitar mis colores</button><button id="setClose" class="primary">Listo</button></div>
+</dialog>
+
+<div id="toast"></div>
+<script src="kf.js"></script>
+<script src="formatos.js"></script>
+<script src="color.js"></script>
+<script src="efectos.js"></script>
+<script src="app.js"></script>
+<script src="pro.js"></script>
+<script src="exportar.js"></script>
+<script src="subtitulos.js"></script>
+<script src="tema.js"></script>
+<script src="control.js"></script>
+</body>
+</html>

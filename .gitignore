@@ -1,0 +1,10 @@
+node_modules/
+dist/
+bin/*
+!bin/LEEME-FFmpeg.txt
+!bin/whisper/
+bin/whisper/*
+!bin/whisper/LEEME-whisper.txt
+*.log
+.env*
+control.json

@@ -1,0 +1,2 @@
+﻿whisper.cpp b5907 (licencia MIT), https://github.com/ggml-org/whisper.cpp
+Transcribe en este PC, sin enviar audio a internet.
